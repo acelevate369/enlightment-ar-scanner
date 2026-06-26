@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Enlightment AR Scanner</title>
+  
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+        "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;700&family=M+PLUS+2:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- top bar -->
+  <header id="topbar">
+    <span class="title"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="14"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="12" y1="14" x2="12" y2="20"/><line x1="9" y1="20" x2="15" y2="20"/></svg> ENLIGHTMENT</span>
+    <button id="btn-archive" class="rpg-btn sm"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg> Archive</button>
+  </header>
+
+  <!-- scanner viewport (container for MindAR) -->
+  <main id="scanner-area">
+    <div id="scan-frame">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <p id="scan-hint" class="scan-hint">[ Aim at a flowchart card ]</p>
+    </div>
+    <div id="match-indicator" class="hidden"></div>
+  </main>
+
+  <!-- bottom status bar -->
+  <nav id="status-bar">
+    <div id="status-text">Ready to scan...</div>
+    <div id="scanned-count">0 / 5</div>
+  </nav>
+
+  <!-- start screen overlay for mobile gesture requirement -->
+  <div id="start-screen" style="position:fixed; inset:0; z-index:400; background:var(--bg-dark); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;">
+    <div style="font-family:'M PLUS 2'; font-size:18px; color:var(--gold-bright); text-shadow:0 0 10px var(--gold);">Enlightment AR Scanner</div>
+    <button id="btn-start" class="rpg-btn" style="font-size:14px; padding:12px 24px;">Start Camera</button>
+  </div>
+
+  <!-- code popup overlay -->
+  <div id="popup-overlay" class="hidden">
+    <div id="popup-box">
+      <div class="popup-header">
+        <span id="popup-icon"></span>
+        <span id="popup-title"></span>
+      </div>
+      <p id="popup-desc"></p>
+      <pre id="popup-code"></pre>
+      <div class="popup-footer">
+        <button id="popup-close" class="rpg-btn"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- archive panel -->
+  <div id="archive-overlay" class="hidden">
+    <div id="archive-box">
+      <div class="popup-header">
+        <span><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span>
+        <span>ARCHIVE</span>
+      </div>
+      <div id="archive-list"></div>
+      <p id="archive-empty" class="hidden">No items discovered yet...</p>
+      <div class="popup-footer">
+        <button id="archive-close" class="rpg-btn"><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div id="toast" class="hidden"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

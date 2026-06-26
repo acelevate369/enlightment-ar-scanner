@@ -1,0 +1,14 @@
+{
+  "name": "enlightment-ar-scanner",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "vite": "^5.4.0"
+  }
+}
