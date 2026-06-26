@@ -1,5 +1,6 @@
 import { targets } from './data.js';
 import { MindARThree } from 'https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js';
+import targetMindUrl from './assets/targets.mind?url';
 import './style.css';
 
 //dom refs
@@ -178,7 +179,7 @@ async function initAR() {
   try {
     const mindarThree = new MindARThree({
       container: document.getElementById('scanner-area'),
-      imageTargetSrc: '/src/assets/targets.mind',
+      imageTargetSrc: targetMindUrl,
       filterMinCF: 0.0001,
       filterBeta: 0.001
     });
